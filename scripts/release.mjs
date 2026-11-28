@@ -360,16 +360,26 @@ export async function planRelease(root = workspace, inspect = inspectRelease) {
   }
 
   if (!needsRecovery(metadata, state)) {
-    return { mode: 'version', sha: git(root, ['rev-parse', 'HEAD']), version: metadata.version };
+    const head = git(root, ['rev-parse', 'HEAD']);
+
+    return { mode: 'version', sha: head, verifySha: head, version: metadata.version };
   }
 
-  return { mode: 'release', sha, version: metadata.version, previouslyPublished: Boolean(state.published) };
+  const head = git(root, ['rev-parse', 'HEAD']);
+  const verifySha = releaseInputHash(root, head) === releaseInputHash(root, sha) ? head : sha;
+
+  return { mode: 'release', sha, verifySha, version: metadata.version, previouslyPublished: Boolean(state.published) };
 }
 
 export function assertVerifiedCommit(root, verifiedSha) {
   const sha = git(root, ['rev-parse', 'HEAD']);
 
-  assert.equal(verifiedSha, sha, 'Publication requires full CI success for this exact candidate SHA.');
+  assert.match(verifiedSha ?? '', /^[a-f0-9]{40}$/, 'A successful CI source SHA is required.');
+  assert.equal(
+    releaseInputHash(root, verifiedSha),
+    releaseInputHash(root, sha),
+    'Publication requires full CI success for identical production source and build inputs.',
+  );
   assert.equal(
     candidateCommit(root, JSON.parse(git(root, ['show', `HEAD:${packagePath}`])).version),
     sha,
@@ -605,7 +615,7 @@ async function publish(root, metadata) {
   }
 }
 
-export function summaryText({ outcome, version, sha, pr }) {
+export function summaryText({ outcome, version, sha, verifiedSha, pr }) {
   if (outcome === 'failed') {
     return 'Release failed; no completion claimed. Inspect the failed job before retrying.\n';
   }
@@ -615,7 +625,9 @@ export function summaryText({ outcome, version, sha, pr }) {
   }
 
   if (outcome === 'published' || outcome === 'recovered') {
-    return `${outcome === 'published' ? 'Published' : 'Recovered'} **${packageName}@${version}** from \`${sha}\`.\n`;
+    return `${outcome === 'published' ? 'Published' : 'Recovered'} **${packageName}@${version}** from \`${sha}\`.\n${
+      verifiedSha ? `Production inputs verified by CI at \`${verifiedSha}\`.\n` : ''
+    }`;
   }
 
   return 'No release changes.\n';
@@ -668,7 +680,7 @@ async function main() {
 
     if (command === 'publish') {
       assertTrustedPublisher(process.env);
-      await report(await publish(root, metadata));
+      await report({ ...(await publish(root, metadata)), verifiedSha: process.env.RELEASE_VERIFIED_SHA });
     }
   } else {
     throw new Error('Use version, alpha, beta, stable, check, plan, summary, or publish.');

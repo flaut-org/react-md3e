@@ -25,6 +25,7 @@ jobs:
     outputs:
       mode: ${{ steps.plan.outputs.mode }}
       sha: ${{ steps.plan.outputs.sha }}
+      verify-sha: ${{ steps.plan.outputs.verifySha }}
       version: ${{ steps.plan.outputs.version }}
     steps:
       - uses: actions/checkout@v7
@@ -53,7 +54,7 @@ jobs:
       contents: read
     uses: ./.github/workflows/ci.yml
     with:
-      ref: ${{ needs.plan.outputs.sha }}
+      ref: ${{ needs.plan.outputs.verify-sha }}
 
   release:
     needs: [plan, verify]

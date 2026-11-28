@@ -171,8 +171,11 @@ If a version PR merges with different production inputs, planning stops for sour
 and explicit resealing before any publication. Its last first-parent commit is the immutable
 candidate SHA, including version, changelog, fixture dependency and lockfile. Do not edit this marker
 to move an already published candidate. Recovery checks out that SHA even after main advances and
-runs the **entire current reusable CI workflow** on it. Every CI checkout uses the same SHA. The
-publisher requires the successful CI output SHA, consumes its package-build artifact and packs
+runs the **entire current reusable CI workflow** on that production source. When main has exactly
+the same sealed production source/build inputs, CI may use main's newer test/tooling fixes; otherwise
+it checks the original candidate SHA. Every CI job uses the selected verification SHA. The publisher
+checks that successful CI SHA against the candidate's complete production/build fingerprint, retains
+the original candidate checkout and Git tag target, consumes the verified package-build artifact and packs
 without rerunning prepack. npm provenance records that verified candidate SHA, while the OIDC
 identity remains the canonical main Release workflow. Pending changesets and later source commits stay on main for the next
 release. Older candidates incompatible with current quality tooling fail closed and require a
