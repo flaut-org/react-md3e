@@ -24,6 +24,7 @@ const {
   assertVerifiedCommit,
   assertArtifactIntegrity,
   reconcileRelease,
+  waitForPublication,
   distTagSatisfied,
   summaryText,
 } = await import(pathToFileURL(path.join(workspace, 'scripts/release.mjs')).href);
@@ -519,4 +520,61 @@ test('workflow gates the selected SHA, transports the verified build and keeps v
     ci.match(/ref: \$\{\{ inputs.ref \|\| github.sha \}\}/g).length,
   );
   assert.match(ci, /all\(\.\[\]; \.result == "success"\)/);
+});
+
+test('publication waits for bounded registry propagation without swallowing transport failures', async () => {
+  let observations = 0;
+  let pauses = 0;
+  const inspect = async () => {
+    observations += 1;
+
+    return { published: observations === 3 ? { dist: { integrity } } : null };
+  };
+  const pause = async () => {
+    pauses += 1;
+  };
+
+  assert.ok((await waitForPublication(inspect, { attempts: 3, pause })).published);
+  assert.equal(observations, 3);
+  assert.equal(pauses, 2);
+  pauses = 0;
+  await assert.rejects(
+    () => waitForPublication(async () => ({ published: null }), { attempts: 3, pause }),
+    /not visible/,
+  );
+  assert.equal(pauses, 2);
+  pauses = 0;
+  await assert.rejects(
+    () =>
+      waitForPublication(
+        async () => {
+          throw new Error('HTTP 503');
+        },
+        { attempts: 3, pause },
+      ),
+    /HTTP 503/,
+  );
+  assert.equal(pauses, 0);
+});
+
+test('a successful publish followed by stale metadata is never published a second time', async () => {
+  const { operations, state, calls } = recoveryFixture();
+  const { inspect } = operations;
+  let stale = 2;
+
+  operations.pause = async () => {};
+
+  operations.inspect = async () => {
+    if (state.published && stale > 0) {
+      stale -= 1;
+
+      return { ...state, published: null };
+    }
+
+    return inspect();
+  };
+
+  assert.equal((await reconcileRelease(prepared, operations)).outcome, 'published');
+  assert.equal(calls.filter((call) => call === 'publish').length, 1);
+  assert.ok(state.release);
 });

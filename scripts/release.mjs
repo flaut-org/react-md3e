@@ -5,6 +5,7 @@ import { appendFile, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { setTimeout as delay } from 'node:timers/promises';
 
 const workspace = fileURLToPath(new URL('../', import.meta.url));
 const packagePath = 'packages/react-md3e/package.json';
@@ -228,7 +229,10 @@ export async function requestJson(url, { optional = false, headers = {}, request
 }
 
 export async function registryState(metadata, request = requestJson) {
-  const document = await request(`https://registry.npmjs.org/${encodeURIComponent(packageName)}`);
+  // CDN packuments can remain stale after a successful publish; ask for a fresh observation.
+  const document = await request(
+    `https://registry.npmjs.org/${encodeURIComponent(packageName)}?release-check=${Date.now()}`,
+  );
 
   assert.equal(document.name, packageName, 'Unexpected registry package.');
   assert.ok(
@@ -425,6 +429,23 @@ async function packRelease(root, metadata, directory) {
   return { output, bytes };
 }
 
+/** Missing metadata after an acknowledged publish is eventual consistency, never success. */
+export async function waitForPublication(inspect, { attempts = 13, pause = () => delay(30_000) } = {}) {
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    const state = await inspect();
+
+    if (state.published) {
+      return state;
+    }
+
+    if (attempt + 1 < attempts) {
+      await pause();
+    }
+  }
+
+  throw new Error('npm publication is not visible; retry recovery after registry propagation.');
+}
+
 /** Each successful external step is observed again on retry, never inferred from local output. */
 export async function reconcileRelease(metadata, operations) {
   let state = await operations.inspect();
@@ -436,8 +457,7 @@ export async function reconcileRelease(metadata, operations) {
 
   if (!state.published) {
     await operations.publish();
-    state = await operations.inspect();
-    assert.ok(state.published, 'npm publication is not visible; retry recovery after registry propagation.');
+    state = await waitForPublication(operations.inspect, { pause: operations.pause });
   }
 
   assertArtifactIntegrity(operations.bytes, state.published.dist.integrity);
