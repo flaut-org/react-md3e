@@ -12,18 +12,51 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  verify:
+  plan:
     if: >-
       github.repository == 'flaut-org/react-md3e' &&
       github.event.repository.private == false &&
       github.ref == 'refs/heads/main' &&
       vars.RELEASE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      sha: ${{ steps.plan.outputs.sha }}
+      version: ${{ steps.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .tool-versions
+          package-manager-cache: false
+      - name: Prioritize the prepared release
+        id: plan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/release.mjs plan
+      - name: Report planning failure
+        if: failure()
+        env:
+          RELEASE_OUTCOME: failed
+        run: node scripts/release.mjs summary
+
+  verify:
+    needs: plan
     permissions:
       contents: read
     uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.plan.outputs.sha }}
 
   release:
-    needs: verify
+    needs: [plan, verify]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -35,15 +68,50 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+          ref: ${{ github.sha }}
+      # Keep current recovery tooling while checking out the immutable, fully verified candidate.
+      - run: cp scripts/release.mjs "$RUNNER_TEMP/release.mjs"
+      - uses: actions/checkout@v7
+        if: needs.plan.outputs.mode == 'release'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ needs.plan.outputs.sha }}
       - uses: ./.github/actions/restore-dependencies
         with:
           cache-key: ${{ needs.verify.outputs.dependency-cache-key }}
+      - uses: actions/download-artifact@v7
+        if: needs.plan.outputs.mode == 'release'
+        with:
+          name: package-build
+      - name: Publish or recover the verified release
+        if: needs.plan.outputs.mode == 'release'
+        id: publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_VERIFIED_SHA: ${{ needs.verify.outputs.source-sha }}
+        run: node "$RUNNER_TEMP/release.mjs" publish "$GITHUB_WORKSPACE"
+      # The Action only prepares versions, and cannot outrun an incomplete publication.
       - uses: changesets/action@v2
+        if: needs.plan.outputs.mode == 'version'
+        id: changesets
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           version-script: npm run version-packages
-          publish-script: npm run release:ci
           pr-title: 'chore: release react-md3e'
           commit-message: 'chore: release react-md3e'
-          create-github-releases: true
-          push-git-tags: true
+      - name: Report result
+        if: always() && steps.publish.outcome != 'success'
+        env:
+          RELEASE_OUTCOME: ${{ job.status == 'success' && 'unchanged' || 'failed' }}
+          RELEASE_PR: ${{ steps.changesets.outputs.pr-number }}
+        run: node "$RUNNER_TEMP/release.mjs" summary "$GITHUB_WORKSPACE"
+
+  blocked:
+    needs: [plan, verify]
+    if: always() && needs.plan.result == 'success' && needs.verify.result != 'success'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Report quality gate result
+        run: echo 'Release blocked by CI quality gates; no publication or Release PR attempted.' >> "$GITHUB_STEP_SUMMARY"
