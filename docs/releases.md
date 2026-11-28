@@ -185,7 +185,10 @@ No library source is changed by this recovery.
 
 Registry discovery requires a successful, valid public package document; HTTP errors (including a
 package-level 404), timeouts, DNS errors and invalid JSON stop planning/publication. Only a missing
-version in a valid versions map means unpublished. On retry, an existing npm artifact must have the
+version in a valid versions map means unpublished. After npm acknowledges a publish, the workflow bypasses stale CDN entries and polls for visible
+version metadata for at most six minutes. Transport/HTTP errors still stop immediately, and an
+exhausted wait fails without creating tags or claiming success. It never repeats publish during
+that wait. On retry, an existing npm artifact must have the
 same integrity as the verified candidate tarball before metadata can be reconciled. A conflicting
 Git tag stops recovery. Tags are created only for that candidate and pushed through the GitHub API;
 existing correct tags are preserved. A missing GitHub Release is created automatically, and an
