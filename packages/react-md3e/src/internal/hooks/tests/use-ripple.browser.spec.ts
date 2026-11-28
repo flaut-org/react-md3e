@@ -1,8 +1,27 @@
+import type { Locator } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
 const inkSelector = '[data-md3-ripple-ink]';
 
-test('pointer ripple grows from the press position, survives a hold, and fades after release without style insertion', async ({
+async function observeRippleStart(button: Locator) {
+  return button.evaluateHandle((element) => {
+    const measurement = { width: -1 };
+    const observer = new MutationObserver(() => {
+      const ink = element.querySelector('[data-md3-ripple-ink]');
+
+      if (ink) {
+        measurement.width = ink.getBoundingClientRect().width;
+        observer.disconnect();
+      }
+    });
+
+    observer.observe(element, { childList: true, subtree: true });
+
+    return measurement;
+  });
+}
+
+test('[RIP-001] pointer ripple grows from the press position, survives a hold, and fades after release without style insertion', async ({
   page,
 }) => {
   await page.goto('/');
@@ -14,6 +33,8 @@ test('pointer ripple grows from the press position, survives a hold, and fades a
   await button.scrollIntoViewIfNeeded();
 
   const box = (await button.boundingBox())!;
+
+  const growthStart = await observeRippleStart(button);
 
   await page.mouse.move(box.x + 12, box.y + box.height / 2);
   await page.mouse.down();
@@ -29,7 +50,10 @@ test('pointer ripple grows from the press position, survives a hold, and fades a
   expect(origin.size).toBeCloseTo(2 * Math.hypot(box.width - 12, box.height / 2), 0);
   await expect(ink).toHaveCSS('filter', 'blur(20px)');
 
-  const initialWidth = (await ink.boundingBox())!.width;
+  const initialWidth = await growthStart.evaluate(({ width }) => width);
+
+  await growthStart.dispose();
+  expect(initialWidth).toBeGreaterThanOrEqual(0);
 
   await expect.poll(async () => (await ink.boundingBox())!.width).toBeGreaterThan(initialWidth);
   await page.waitForTimeout(500);
@@ -46,6 +70,31 @@ test('pointer ripple grows from the press position, survives a hold, and fades a
   await expect(ink).toHaveCount(0);
   await expect(page.getByTestId('click-count')).toHaveText('3');
   expect(await page.locator('style').count()).toBe(styleCount);
+});
+
+test('[RIP-002] ripple growth measurement starts at insertion even when the test driver observes it late', async ({
+  page,
+}) => {
+  await page.goto('/');
+
+  const button = page.getByRole('button', { name: 'Count clicks', exact: true });
+  const ink = button.locator(inkSelector);
+  const growthStart = await observeRippleStart(button);
+
+  await button.hover();
+  await page.mouse.down();
+  await expect(ink).toHaveCount(1);
+  // Deliberately observe later than the documented 450ms growth, reproducing the CI RPC delay.
+  await page.waitForTimeout(600);
+
+  const initialWidth = await growthStart.evaluate(({ width }) => width);
+
+  await growthStart.dispose();
+  expect(initialWidth).toBeGreaterThanOrEqual(0);
+  expect((await ink.boundingBox())!.width).toBeGreaterThan(initialWidth);
+  await expect(ink).not.toHaveAttribute('data-leaving', 'true');
+  await page.mouse.up();
+  await expect(ink).toHaveCount(0);
 });
 
 test('Space, Enter, and assistive activation use one centered ripple and preserve button behavior', async ({

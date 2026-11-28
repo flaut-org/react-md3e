@@ -313,11 +313,12 @@ test('an unpublished candidate outranks new changesets and later source commits 
 
       assert.equal(plan.mode, 'release', event);
       assert.equal(plan.sha, sha, event);
+      assert.equal(plan.verifySha, sha, 'New production inputs must not enter a historical release.');
       assert.equal(plan.version, metadata.version);
       assert.equal((await readFile(path.join(root, '.changeset/patch.md'), 'utf8')).includes('Fix a component.'), true);
     }
 
-    assert.throws(() => assertVerifiedCommit(root, sha), /exact candidate SHA/);
+    assert.throws(() => assertVerifiedCommit(root, sha), /identical production source/);
     assert.throws(
       () =>
         assertVerifiedCommit(root, execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()),
@@ -577,4 +578,31 @@ test('a successful publish followed by stale metadata is never published a secon
   assert.equal((await reconcileRelease(prepared, operations)).outcome, 'published');
   assert.equal(calls.filter((call) => call === 'publish').length, 1);
   assert.ok(state.release);
+});
+
+test('reviewed test-only repairs can verify an immutable candidate without publishing new production inputs', async () => {
+  const root = await fixture();
+
+  try {
+    await changeChannel('alpha', root);
+    await versionPackages(root);
+
+    const metadata = await checkRelease(root);
+    const candidate = commit(root, 'Prepared candidate');
+
+    await mkdir(path.join(root, 'packages/react-md3e/tests'), { recursive: true });
+    await writeFile(path.join(root, 'packages/react-md3e/tests/fixed-harness.mjs'), '// corrected measurement');
+
+    const verified = commit(root, 'Repair test harness only');
+    const plan = await planRelease(root, async () => ({ published: null, release: null, tagSha: null }));
+
+    assert.equal(plan.sha, candidate);
+    assert.equal(plan.version, metadata.version);
+    assert.equal(plan.verifySha, verified);
+    execFileSync('git', ['checkout', '--detach', candidate], { cwd: root, stdio: 'pipe' });
+    assert.doesNotThrow(() => assertVerifiedCommit(root, verified));
+    assert.throws(() => assertVerifiedCommit(root, ''), /CI source SHA/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });

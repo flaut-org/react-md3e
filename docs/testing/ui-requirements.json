@@ -376,5 +376,35 @@
         "title": "[NR-001] canceled rail swipes keep the outer edge attached"
       }
     ]
+  },
+  {
+    "id": "RIP-001",
+    "component": "Button",
+    "description": "Pointer ripple grows from its insertion-time geometry at the press origin, remains held, fades after release and inserts no runtime stylesheet.",
+    "source": "docs/components/button.md#ripple",
+    "category": "behavioral",
+    "method": "Real pointer input and an insertion-time MutationObserver sample, later native geometry, hold/release and stylesheet-count assertions.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/internal/hooks/tests/use-ripple.browser.spec.ts",
+        "title": "[RIP-001] pointer ripple grows from the press position, survives a hold, and fades after release without style insertion"
+      }
+    ]
+  },
+  {
+    "id": "RIP-002",
+    "component": "Button",
+    "description": "Ripple growth measurement retains the actual insertion-time starting width when the automation driver observes the element after its finite growth has already completed.",
+    "source": "docs/components/button.md#ripple",
+    "category": "motion",
+    "method": "Arm a native MutationObserver before real pointer input, delay driver observation beyond 450ms and retain the strict later-width greater-than-start assertion.",
+    "status": "UNVERIFIED",
+    "tests": [
+      {
+        "file": "packages/react-md3e/src/internal/hooks/tests/use-ripple.browser.spec.ts",
+        "title": "[RIP-002] ripple growth measurement starts at insertion even when the test driver observes it late"
+      }
+    ]
   }
 ]
