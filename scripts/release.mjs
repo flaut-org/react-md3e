@@ -477,7 +477,11 @@ async function publish(root, metadata) {
       sha,
       bytes,
       inspect: () => inspectRelease(root, metadata),
-      publish: () => run(root, ['exec', '--', 'changeset', 'publish', '--from-pack-dir', output, '--no-git-tag']),
+      // npm provenance must identify the checked-out candidate, even when main has advanced.
+      publish: () =>
+        run(root, ['exec', '--', 'changeset', 'publish', '--from-pack-dir', output, '--no-git-tag'], {
+          GITHUB_SHA: sha,
+        }),
       // npm 11.20 cannot authenticate dist-tag repairs with OIDC. Use an exact, OIDC-capable CLI only here.
       distTag: () =>
         run(root, [

@@ -173,7 +173,8 @@ candidate SHA, including version, changelog, fixture dependency and lockfile. Do
 to move an already published candidate. Recovery checks out that SHA even after main advances and
 runs the **entire current reusable CI workflow** on it. Every CI checkout uses the same SHA. The
 publisher requires the successful CI output SHA, consumes its package-build artifact and packs
-without rerunning prepack. Pending changesets and later source commits stay on main for the next
+without rerunning prepack. npm provenance records that verified candidate SHA, while the OIDC
+identity remains the canonical main Release workflow. Pending changesets and later source commits stay on main for the next
 release. Older candidates incompatible with current quality tooling fail closed and require a
 reviewed repair; no checks are skipped.
 
