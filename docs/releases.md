@@ -12,19 +12,19 @@ Git tags remain part of release bookkeeping.
 
 ## Execution locations
 
-| Action                                                    | Where                           | Workflow/command                                                         |
-| --------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------ |
-| Install dependencies, develop, test changes               | Local terminal, repository root | `asdf install`, `asdf exec npm ci`, `asdf exec npm run check`            |
-| Add a feature release note                                | Local terminal, repository root | `asdf exec npm run changeset`; commit its .md file with the change       |
-| Add a release note without a local checkout               | GitHub UI, feature PR branch    | Create `.changeset/<unique-name>.md`; example below                      |
-| Validate a PR/main commit                                 | CI, automatic                   | **CI**, `.github/workflows/ci.yml`                                       |
-| Rerun validation manually                                 | GitHub UI                       | **Actions → CI → Run workflow → select branch → Run workflow**           |
-| Prepare versions, changelog, lockfile, fixture dependency | CI                              | **Release**, `.github/workflows/release.yml`, `npm run version-packages` |
-| Review/merge the generated version PR                     | GitHub UI                       | PR from `changeset-release/main`                                         |
-| Build, pack, publish, push tag, create GitHub Release     | CI                              | **Release**, `.github/workflows/release.yml`, `npm run release:ci`       |
-| Start/retry release automation manually                   | GitHub UI                       | **Actions → Release → Run workflow → main → Run workflow**               |
-| Request alpha/beta/stable transitions                     | Local terminal, feature branch  | Channel commands below; commit state changes and open a PR               |
-| Configure credentials and enable automation               | npm/GitHub UI                   | Settings described below; no terminal command                            |
+| Action                                                    | Where                           | Workflow/command                                                                 |
+| --------------------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------- |
+| Install dependencies, develop, test changes               | Local terminal, repository root | `asdf install`, `asdf exec npm ci`, `asdf exec npm run check`                    |
+| Add a feature release note                                | Local terminal, repository root | `asdf exec npm run changeset`; commit its .md file with the change               |
+| Add a release note without a local checkout               | GitHub UI, feature PR branch    | Create `.changeset/<unique-name>.md`; example below                              |
+| Validate a PR/main commit                                 | CI, automatic                   | **CI**, `.github/workflows/ci.yml`                                               |
+| Rerun validation manually                                 | GitHub UI                       | **Actions → CI → Run workflow → select branch → Run workflow**                   |
+| Prepare versions, changelog, lockfile, fixture dependency | CI                              | **Release**, `.github/workflows/release.yml`, `npm run version-packages`         |
+| Review/merge the generated version PR                     | GitHub UI                       | PR from `changeset-release/main`                                                 |
+| Build, pack, publish, push tag, create GitHub Release     | CI                              | **Release**, `.github/workflows/release.yml`, `node scripts/release.mjs publish` |
+| Start/retry release automation manually                   | GitHub UI                       | **Actions → Release → Run workflow → main → Run workflow**                       |
+| Request alpha/beta/stable transitions                     | Local terminal, feature branch  | Channel commands below; commit state changes and open a PR                       |
+| Configure credentials and enable automation               | npm/GitHub UI                   | Settings described below; no terminal command                                    |
 
 Commands marked local are run from the **repository root**, not packages/react-md3e. asdf installs
 Node from .tool-versions locally. On CI, actions/setup-node reads node-version-file: .tool-versions;
@@ -160,19 +160,51 @@ main; use a separate branch/workflow strategy if stable maintenance must continu
 
 ## Diagnostics and recovery: choose the correct location
 
-**GitHub UI:** inspect the failed Release run and npm/GitHub version/tag before retrying. Use
-**Actions → Release → Run workflow → main** only if the reviewed release commit is still main's
-tip. Already published versions are skipped; a missing local Git tag can be recreated. Never reuse
-a published version for different source bytes or create a new version just to repair metadata.
+**GitHub UI:** inspect the failed Release run and npm/GitHub version/tag before retrying. Both
+**Actions → Release → Run workflow → main** and a normal push to main first reconcile the current
+prepared release. New changesets cannot cause another version PR until that release has its npm
+artifact, channel tag, canonical Git tag and GitHub Release. A recovery run ends after completing
+that release; the next push/manual run can prepare the next version PR.
 
-If the tag already exists but its GitHub Release is missing, use **GitHub UI → Releases → Draft a
-new release** with the existing tag, matching changelog and correct prerelease flag. This recovery
-is manual: the Action does not fully reconcile every partial failure. If main has advanced, recover
-from the original release commit/tag; do not tag newer source with the older npm version.
+The version wrapper writes `.changeset/release.json` with a production-source/build-input fingerprint.
+If a version PR merges with different production inputs, planning stops for source/changelog review
+and explicit resealing before any publication. Its last first-parent commit is the immutable
+candidate SHA, including version, changelog, fixture dependency and lockfile. Do not edit this marker
+to move an already published candidate. Recovery checks out that SHA even after main advances and
+runs the **entire current reusable CI workflow** on it. Every CI checkout uses the same SHA. The
+publisher requires the successful CI output SHA, consumes its package-build artifact and packs
+without rerunning prepack. Pending changesets and later source commits stay on main for the next
+release. Older candidates incompatible with current quality tooling fail closed and require a
+reviewed repair; no checks are skipped.
+
+The existing alpha.3 candidate predates this marker. The initial recovery commit deliberately seals
+that version with corrected notes: its squash merge already contained the navigation edge and
+TextField label fixes described by two still-pending alpha.4 changesets. Those files remain untouched.
+No library source is changed by this recovery.
+
+Registry discovery requires a successful, valid public package document; HTTP errors (including a
+package-level 404), timeouts, DNS errors and invalid JSON stop planning/publication. Only a missing
+version in a valid versions map means unpublished. On retry, an existing npm artifact must have the
+same integrity as the verified candidate tarball before metadata can be reconciled. A conflicting
+Git tag stops recovery. Tags are created only for that candidate and pushed through the GitHub API;
+existing correct tags are preserved. A missing GitHub Release is created automatically, and an
+existing one is reconciled to the candidate's version-scoped notes and prerelease flag.
+
+Publication explicitly sets alpha/beta/latest. Recovery never rolls a newer version's channel tag
+backward. Repairing an older or missing dist-tag uses exactly npm 11.21.0 (the minimum npm 11 release
+with OIDC dist-tag support), via npm exec, without changing the pinned build runtime. For that
+uncommon repair, enable **Allow npm dist-tag** on this workflow's npm Trusted Publisher configuration.
+Lack of that permission fails visibly without falling back to a token. Normal publication does not
+need this extra permission. See [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
+
+The Actions Job Summary reports the actual published/recovered version and SHA, the created/updated
+Release PR link, no changes, or the blocking failure. A failure after npm accepts the artifact is
+recoverable by the same workflow; never bump the version to repair bookkeeping.
 
 **Local terminal**, repository root: npm run release:check validates a prepared candidate without
-publishing; npm run test:release exercises real version transitions and offline packing in temporary
-repositories. **CI only:** npm run release is the publisher invoked by release:ci, not a local
+publishing; npm run test:release exercises real version transitions, offline packing, priority over pending
+changesets, exact-SHA guards, registry failures, artifact integrity, idempotency and interruptions
+before/after each external release step in temporary repositories. **CI only:** npm run release is the publisher invoked by release:ci, not a local
 maintenance command. Use wrappers instead of raw changeset version/publish so the fixture, lockfile,
 numbering and npm channel stay synchronized. Keep prerelease state/files tracked.
 

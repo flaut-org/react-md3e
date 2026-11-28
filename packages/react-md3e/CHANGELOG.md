@@ -66,6 +66,12 @@
 
 ### Patch Changes
 
+- Include the navigation drawer/rail edge anchoring and long TextField label layout corrections
+  already present when the alpha.3 release PR was merged. Keep modal navigation attached to its
+  viewport edge during entry, exit and swipe settling, including RTL focus handoff. Bound long
+  resting labels to the field text area without overlapping trailing adornments, while preserving
+  wrapping multiple Autocomplete composition. The two pending changesets remain tracked for alpha.4.
+
 - a1ca12e: Center text and font icons within ExtendedFab's leading icon area and apply the size-specific
   icon font size, keeping collapsed icons centered with equal insets in LTR and RTL.
 - 79790ba: Correct Input Chip removal to use a 24px circular icon-button state layer, ripple and focus surface
